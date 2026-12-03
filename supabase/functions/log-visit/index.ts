@@ -8,6 +8,7 @@ const bodySchema = z.object({
   path: z.string().max(300).startsWith("/"),
   referrer: z.string().max(500).optional(),
   ip: z.string().ip().optional(),
+  ua: z.string().max(500).optional(),
 });
 const locations = new Map<string, { expires: number; country: string | null; city: string | null }>();
 const respond = (body: object, status = 200) => new Response(JSON.stringify(body), {
@@ -22,8 +23,9 @@ Deno.serve(async (req) => {
     if (!parsed.success) return respond({ error: "Invalid visit data" }, 400);
     const body = parsed.data;
     const h = req.headers;
-    const ip = visitorIP(h, body.ip);
-    const ua = (h.get("user-agent") || "").slice(0, 500);
+    // Only the browser-resolved address is trusted; request headers carry the hosting proxy IP.
+    const ip = visitorIP(body.ip);
+    const ua = (body.ua || h.get("user-agent") || "").slice(0, 500);
     if (/bot|crawl|spider|headless/i.test(ua)) return respond({});
     const url = Deno.env.get("SUPABASE_URL");
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");

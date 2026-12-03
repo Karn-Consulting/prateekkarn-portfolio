@@ -1,25 +1,25 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, it } from "vitest";
 import { lookupLocation, visitorIP } from "./location";
 
 describe("visitor location", () => {
-  test("uses browser IP instead of Cloudflare proxy IP", () => {
-    const headers = new Headers({ "cf-connecting-ip": "2a06:98c0:3600::103" });
-    expect(visitorIP(headers, "8.8.8.8")).toBe("8.8.8.8");
-    expect(visitorIP(headers)).toBeNull();
+  it("trusts only a public browser-resolved IP", () => {
+    expect(visitorIP("8.8.8.8")).toBe("8.8.8.8");
+    expect(visitorIP()).toBeNull();
+    expect(visitorIP("not-an-ip")).toBeNull();
+    expect(visitorIP("192.168.1.1")).toBeNull();
   });
-  test("country and city are resolved without Cloudflare location headers", async () => {
-    const mock = (async (url: string | URL | Request) => {
-      expect(String(url)).toBe("https://ipapi.co/8.8.8.8/json/");
-      return Response.json({ country_name: "United States", city: "Mountain View" });
-    }) as typeof fetch;
+  it("reads location from the first service", async () => {
+    const mock = (async () => new Response(JSON.stringify({ success: true, country: "India", city: "Delhi" }))) as typeof fetch;
+    expect(await lookupLocation("8.8.8.8", mock)).toEqual({ country: "India", city: "Delhi" });
+  });
+  it("falls back to the second service", async () => {
+    let n = 0;
+    const mock = (async () => ++n === 1 ? new Response("x", { status: 429 })
+      : new Response(JSON.stringify({ country_name: "United States", city: "Mountain View" }))) as typeof fetch;
     expect(await lookupLocation("8.8.8.8", mock)).toEqual({ country: "United States", city: "Mountain View" });
   });
-  test("does not invent a location when the provider fails", async () => {
-    const mock = (async () => Response.json({ error: true }, { status: 429 })) as typeof fetch;
+  it("returns empty when all fail", async () => {
+    const mock = (async () => new Response("x", { status: 500 })) as typeof fetch;
     expect(await lookupLocation("8.8.8.8", mock)).toEqual({ country: null, city: null });
-  });
-  test("rejects malformed and private browser addresses", () => {
-    expect(visitorIP(new Headers(), "not-an-ip")).toBeNull();
-    expect(visitorIP(new Headers(), "192.168.1.1")).toBeNull();
   });
 });

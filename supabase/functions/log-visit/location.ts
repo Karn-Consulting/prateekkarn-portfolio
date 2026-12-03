@@ -12,28 +12,27 @@ export function publicVisitorIP(value: unknown): string | null {
   return ip;
 }
 
-export function visitorIP(headers: Headers, browserIP?: unknown): string | null {
-  const candidates = [browserIP, headers.get("cf-connecting-ip"),
-    ... (headers.get("x-forwarded-for")?.split(",") ?? []), headers.get("x-real-ip")];
-  for (const candidate of candidates) {
-    const ip = publicVisitorIP(candidate);
-    if (ip) return ip;
-  }
-  return null;
+export function visitorIP(browserIP?: unknown): string | null {
+  return publicVisitorIP(browserIP);
 }
+
+const text = (value: unknown) => typeof value === "string" && value.trim()
+  ? value.trim().slice(0, 100) : null;
 
 export async function lookupLocation(ip: string | null, request: typeof fetch = fetch) {
   if (!ip) return { country: null, city: null };
-  try {
-    const response = await request(`https://ipapi.co/${encodeURIComponent(ip)}/json/`, {
-      signal: AbortSignal.timeout(5000),
-    });
-    const data = await response.json();
-    if (!response.ok || data.error) return { country: null, city: null };
-    const text = (value: unknown) => typeof value === "string" && value.trim()
-      ? value.trim().slice(0, 100) : null;
-    return { country: text(data.country_name), city: text(data.city) };
-  } catch {
-    return { country: null, city: null };
+  const ipEnc = encodeURIComponent(ip);
+  const sources: Array<[string, (d: any) => { country: string | null; city: string | null } | null]> = [
+    [`https://ipwho.is/${ipEnc}`, (d) => d.success === false ? null : { country: text(d.country), city: text(d.city) }],
+    [`https://ipapi.co/${ipEnc}/json/`, (d) => d.error ? null : { country: text(d.country_name), city: text(d.city) }],
+  ];
+  for (const [url, pick] of sources) {
+    try {
+      const response = await request(url, { signal: AbortSignal.timeout(4000) });
+      if (!response.ok) continue;
+      const loc = pick(await response.json());
+      if (loc?.country) return loc;
+    } catch { /* try next */ }
   }
+  return { country: null, city: null };
 }
