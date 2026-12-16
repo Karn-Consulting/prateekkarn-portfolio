@@ -24,7 +24,9 @@ export type Database = {
           page_path: string | null
           referrer: string | null
           user_agent: string | null
+          visit_date: string
         }
+        ComputedFields: never
         Insert: {
           city?: string | null
           country?: string | null
@@ -34,6 +36,7 @@ export type Database = {
           page_path?: string | null
           referrer?: string | null
           user_agent?: string | null
+          visit_date?: string
         }
         Update: {
           city?: string | null
@@ -44,6 +47,7 @@ export type Database = {
           page_path?: string | null
           referrer?: string | null
           user_agent?: string | null
+          visit_date?: string
         }
         Relationships: []
       }
