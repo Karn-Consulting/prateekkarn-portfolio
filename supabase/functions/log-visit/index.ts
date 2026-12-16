@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
       locations.set(ip, { ...location, expires: Date.now() + 3600000 });
     }
     const s = createClient(url, key);
-    const { error } = await s.from("visitor_logs").insert({
+    const { error } = await s.from("visits").insert({
       ip_address: ip || null,
       country: location.country,
       city: location.city,

@@ -15,6 +15,13 @@
       "when": 1797444441897,
       "tag": "0001_add_visit_date_to_visitor_logs",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797444696803,
+      "tag": "0002_create_visits_table_ordered",
+      "breakpoints": true
     }
   ]
 }
