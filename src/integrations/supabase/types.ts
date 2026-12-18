@@ -60,6 +60,7 @@ export type Database = {
           ip_address: string | null
           page_path: string | null
           referrer: string | null
+          traffic_type: string
           user_agent: string | null
           visit_date: string
         }
@@ -72,6 +73,7 @@ export type Database = {
           ip_address?: string | null
           page_path?: string | null
           referrer?: string | null
+          traffic_type?: string
           user_agent?: string | null
           visit_date?: string
         }
@@ -83,6 +85,7 @@ export type Database = {
           ip_address?: string | null
           page_path?: string | null
           referrer?: string | null
+          traffic_type?: string
           user_agent?: string | null
           visit_date?: string
         }

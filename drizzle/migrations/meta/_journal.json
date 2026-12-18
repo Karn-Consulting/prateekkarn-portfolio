@@ -22,6 +22,13 @@
       "when": 1797444696803,
       "tag": "0002_create_visits_table_ordered",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797616848258,
+      "tag": "0003_add_traffic_type_to_visits",
+      "breakpoints": true
     }
   ]
 }

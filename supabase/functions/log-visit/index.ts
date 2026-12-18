@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
 import { z } from "npm:zod@3";
-import { lookupLocation, visitorIP } from "./location.ts";
+import { lookupLocation, visitorIP, type VisitorSignal } from "./location.ts";
 
 // Public, write-only analytics intake; no visitor identity or read access is granted.
 const bodySchema = z.object({
@@ -10,7 +10,7 @@ const bodySchema = z.object({
   ip: z.string().ip().optional(),
   ua: z.string().max(500).optional(),
 });
-const locations = new Map<string, { expires: number; country: string | null; city: string | null }>();
+const locations = new Map<string, { expires: number; signal: VisitorSignal }>();
 const respond = (body: object, status = 200) => new Response(JSON.stringify(body), {
   status, headers: { ...corsHeaders, "Content-Type": "application/json" },
 });
@@ -31,16 +31,17 @@ Deno.serve(async (req) => {
     const key = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
     if (!url || !key) return respond({ error: "Logging unavailable" }, 503);
     const cached = ip ? locations.get(ip) : undefined;
-    const location = cached && cached.expires > Date.now() ? cached : await lookupLocation(ip);
-    if (ip && location.country) {
+    const signal = cached && cached.expires > Date.now() ? cached.signal : await lookupLocation(ip);
+    if (ip && signal.country) {
       if (locations.size >= 500) locations.clear();
-      locations.set(ip, { ...location, expires: Date.now() + 3600000 });
+      locations.set(ip, { signal, expires: Date.now() + 3600000 });
     }
     const s = createClient(url, key);
     const { error } = await s.from("visits").insert({
       ip_address: ip || null,
-      country: location.country,
-      city: location.city,
+      country: signal.country,
+      city: signal.city,
+      traffic_type: signal.trafficType,
       page_path: body.path,
       referrer: body.referrer || null,
       user_agent: ua,

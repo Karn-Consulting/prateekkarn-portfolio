@@ -1,5 +1,7 @@
-# Tasks
+# Roadmap
 
-- [x] Verify the refreshed footer on desktop and phone, including legal links.
-- [x] Provide Prateek’s existing logo as a downloadable file.
-- [x] Fix country/city tracking and verify a saved visit with location.
+- [x] Tag every visit as human / datacenter / vpn / unknown in the visits table
+- [x] Backfill existing rows with their label
+- [ ] Verify the live logging service saves the label on a real visit
+- [ ] Answer: how email works after buying a domain here (email marketing setup)
+- [ ] Answer: when the Pro plan expires
