@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 
-const BASE_URL = 'https://prateekkarn.in';
+const BASE_URL = 'https://prateekkarn.tech';
 
 interface ArticleStructuredDataProps {
   title: string;

@@ -10,14 +10,14 @@ import { Helmet } from 'react-helmet-async';
 const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
-  "@id": "https://prateekkarn.in/#person",
+  "@id": "https://prateekkarn.tech/#person",
   "name": "Prateek Karn",
   "givenName": "Prateek",
   "familyName": "Karn",
-  "url": "https://prateekkarn.in",
+  "url": "https://prateekkarn.tech",
   "image": {
     "@type": "ImageObject",
-    "url": "https://prateekkarn.in/prateek-karn-about.jpg",
+    "url": "https://prateekkarn.tech/prateek-karn-about.jpg",
     "width": 400,
     "height": 400
   },
@@ -40,7 +40,7 @@ const personSchema = {
     "Marketing Analytics"
   ],
   "worksFor": {
-    "@id": "https://prateekkarn.in/#organization"
+    "@id": "https://prateekkarn.tech/#organization"
   }
 };
 
@@ -48,26 +48,26 @@ const personSchema = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://prateekkarn.in/#organization",
+  "@id": "https://prateekkarn.tech/#organization",
   "name": "Karn Consulting",
   "alternateName": "Prateek Karn Consulting",
-  "url": "https://prateekkarn.in",
+  "url": "https://prateekkarn.tech",
   "logo": {
     "@type": "ImageObject",
-    "url": "https://prateekkarn.in/pk-logo.png",
+    "url": "https://prateekkarn.tech/pk-logo.png",
     "width": 512,
     "height": 512
   },
   "image": {
     "@type": "ImageObject",
-    "url": "https://prateekkarn.in/og-image.png",
+    "url": "https://prateekkarn.tech/og-image.png",
     "width": 1200,
     "height": 630
   },
   "description": "AI Business Architecture and MarTech consulting for enterprise transformation.",
   "email": "prateekkarn5@gmail.com",
   "founder": {
-    "@id": "https://prateekkarn.in/#person"
+    "@id": "https://prateekkarn.tech/#person"
   },
   "sameAs": [
     "https://www.linkedin.com/in/prateekkarn/"
@@ -76,7 +76,7 @@ const organizationSchema = {
     "@type": "ContactPoint",
     "contactType": "customer service",
     "email": "prateekkarn5@gmail.com",
-    "url": "https://prateekkarn.in",
+    "url": "https://prateekkarn.tech",
     "availableLanguage": ["English", "Hindi"]
   }
 };
@@ -85,13 +85,13 @@ const organizationSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://prateekkarn.in/#website",
+  "@id": "https://prateekkarn.tech/#website",
   "name": "Prateek Karn - AI Business Architect",
   "alternateName": "Prateekkarn.com",
-  "url": "https://prateekkarn.in",
+  "url": "https://prateekkarn.tech",
   "description": "AI Business Architecture and MarTech consulting for enterprise transformation.",
   "publisher": {
-    "@id": "https://prateekkarn.in/#organization"
+    "@id": "https://prateekkarn.tech/#organization"
   },
   "inLanguage": "en-US"
 };
@@ -100,13 +100,13 @@ const websiteSchema = {
 const professionalServiceSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://prateekkarn.in/#service",
+  "@id": "https://prateekkarn.tech/#service",
   "name": "AI Business Architecture Consulting",
   "description": "Expert consulting services for AI transformation, MarTech architecture, marketing attribution, and enterprise growth systems.",
-  "url": "https://prateekkarn.in",
+  "url": "https://prateekkarn.tech",
   "image": {
     "@type": "ImageObject",
-    "url": "https://prateekkarn.in/og-image.png",
+    "url": "https://prateekkarn.tech/og-image.png",
     "width": 1200,
     "height": 630
   },
@@ -247,27 +247,27 @@ export const generateArticleSchema = ({
     "@type": "Article",
     "headline": title,
     "description": description,
-    "url": `https://prateekkarn.in/insights/${slug}`,
-    "image": image || "https://prateekkarn.in/og-image.png",
+    "url": `https://prateekkarn.tech/insights/${slug}`,
+    "image": image || "https://prateekkarn.tech/og-image.png",
     "datePublished": datePublished,
     "dateModified": dateModified || datePublished,
     "author": {
       "@type": "Person",
-      "@id": "https://prateekkarn.in/#person",
+      "@id": "https://prateekkarn.tech/#person",
       "name": "Prateek Karn"
     },
     "publisher": {
       "@type": "Organization",
-      "@id": "https://prateekkarn.in/#organization",
+      "@id": "https://prateekkarn.tech/#organization",
       "name": "Karn Consulting",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://prateekkarn.in/pk-logo.png"
+        "url": "https://prateekkarn.tech/pk-logo.png"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://prateekkarn.in/insights/${slug}`
+      "@id": `https://prateekkarn.tech/insights/${slug}`
     },
     "keywords": keywords.join(", "),
     "articleSection": "Insights",
@@ -311,9 +311,9 @@ export const ArticleStructuredData = ({
   const articleSchema = generateArticleSchema(articleProps);
   
   const defaultBreadcrumbs = [
-    { name: "Home", url: "https://prateekkarn.in" },
-    { name: "Insights", url: "https://prateekkarn.in/insights" },
-    { name: articleProps.title, url: `https://prateekkarn.in/insights/${articleProps.slug}` }
+    { name: "Home", url: "https://prateekkarn.tech" },
+    { name: "Insights", url: "https://prateekkarn.tech/insights" },
+    { name: articleProps.title, url: `https://prateekkarn.tech/insights/${articleProps.slug}` }
   ];
   
   const breadcrumbSchema = generateBreadcrumbSchema(breadcrumbs || defaultBreadcrumbs);

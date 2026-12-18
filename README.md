@@ -1,4 +1,4 @@
-# Prateek Karn - Personal Portfolio\n\nPersonal portfolio website for Prateek Karn, showcasing his work as an AI Business Architect.\n\n**Live URL:** [prateekkarn.in](https://prateekkarn.in)
+# Prateek Karn - Personal Portfolio\n\nPersonal portfolio website for Prateek Karn, showcasing his work as an AI Business Architect.\n\n**Live URL:** [prateekkarn.tech](https://prateekkarn.tech)
 
 
 ## 🔍 Technical & SEO Audit Documentation
