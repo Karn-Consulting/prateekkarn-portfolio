@@ -37,6 +37,8 @@ const VisitLogger = () => {
   useEffect(() => {
     const hostname = window.location.hostname;
     if (hostname === "localhost" || hostname === "127.0.0.1" || hostname.includes("lovableproject.com") || hostname.includes("id-preview")) return;
+    // The owner's own dashboard and sign-in hops are not site visits.
+    if (pathname.startsWith("/dashboard") || pathname.startsWith("/auth/")) return;
     const referrer = document.referrer.slice(0, 500);
     const ua = navigator.userAgent.slice(0, 500);
     void getVisitorAddress().then((ip) => supabase.functions.invoke("log-visit", {

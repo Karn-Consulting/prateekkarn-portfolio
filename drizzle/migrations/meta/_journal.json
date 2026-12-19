@@ -29,6 +29,13 @@
       "when": 1797616848258,
       "tag": "0003_add_traffic_type_to_visits",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797708713005,
+      "tag": "0004_visits_dashboard_access_and_weekly_summaries",
+      "breakpoints": true
     }
   ]
 }

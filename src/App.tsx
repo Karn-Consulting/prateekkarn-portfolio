@@ -26,6 +26,8 @@ import LuxuryRealEstate from "./pages/LuxuryRealEstate";
 import Insights from "./pages/Insights";
 import InsightPost from "./pages/InsightPost";
 import ChordiaCredentials from "./pages/ChordiaCredentials";
+import Dashboard from "./pages/Dashboard";
+import AuthCallback from "./pages/AuthCallback";
 import CookieConsent from "./components/CookieConsent";
 import ScrollToTop from "./components/ScrollToTop";
 
@@ -62,6 +64,9 @@ const App = () => (
               <Route path="/insights/:slug" element={<InsightPost />} />
               {/* Internal Pages - Not linked from navigation, access via direct URL only */}
               <Route path="/Chordia/Credentials" element={<ChordiaCredentials />} />
+              {/* Private owner-only dashboard and its sign-in landing point */}
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/auth/callback" element={<AuthCallback />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
