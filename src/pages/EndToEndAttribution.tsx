@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, Database, GitBranch, BarChart3, Target, TrendingUp, Layers } from 'lucide-react';
+import { ArrowLeft, Database, GitBranch, BarChart3, Target, TrendingUp, Layers } from 'lucide-react';
 import Footer from '@/components/Footer';
+import AttributionSimulator from '@/components/demos/AttributionSimulator';
 import { useConsultationModal } from '@/contexts/ConsultationModalContext';
 
 export default function EndToEndAttribution() {
@@ -217,30 +218,11 @@ export default function EndToEndAttribution() {
             Explore how different attribution models reshape budget decisions with this interactive simulator.
           </p>
           
-          {/* Embedded Attribution Simulator */}
-          <div className="bg-[#f8f7f5] rounded-sm overflow-hidden border border-[#e5e5e0]">
-            <iframe 
-              src="https://attribution.prateekkarn.in/"
-              className="w-full border-0"
-              style={{ height: '800px', minHeight: '600px' }}
-              title="End-to-End Marketing Attribution Simulator"
-              loading="lazy"
-              allow="clipboard-write"
-            />
-          </div>
-          
-          {/* Open in new tab option */}
-          <div className="mt-6 text-center">
-            <a 
-              href="https://attribution.prateekkarn.in/" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#8b7355] text-white font-medium text-base rounded-sm hover:bg-[#6b5a45] transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
-              <span>Open Simulator in New Tab for Full Experience</span>
-              <ExternalLink className="w-5 h-5" />
-            </a>
-          </div>
+          <AttributionSimulator />
+
+          <p className="text-center text-xs text-[#8b7355] mt-4">
+            Interactive demo with sample data, not client figures.
+          </p>
         </div>
       </section>
 

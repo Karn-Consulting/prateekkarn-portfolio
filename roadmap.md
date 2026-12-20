@@ -11,3 +11,5 @@
 - [x] Use AI Gateway to write and save a weekly summary (first summary: 14–20 December)
 - [x] Verify summary generation and anonymous-access rejection; check desktop and phone layouts with mocked sign-in
 - [ ] Check the real owner sign-in and Refresh summary flow — waits for the owner to sign in (temporary test-user creation was declined)
+
+- [x] Rebuild the Executive Dashboard and Attribution Simulator demos inside the site (sample data), replacing the dead .in embeds

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, BarChart3, TrendingUp, Clock, Users, Target, Zap, Eye, CheckCircle } from 'lucide-react';
+import { ArrowLeft, BarChart3, TrendingUp, Clock, Users, Target, Zap, Eye, CheckCircle } from 'lucide-react';
 import Footer from '@/components/Footer';
+import ExecutiveDashboardDemo from '@/components/demos/ExecutiveDashboardDemo';
 import { useConsultationModal } from '@/contexts/ConsultationModalContext';
 
 export default function ExecutiveDashboard() {
@@ -248,36 +249,13 @@ export default function ExecutiveDashboard() {
         <div className="container max-w-7xl mx-auto">
           <h2 className="font-heading text-2xl sm:text-3xl text-[#1a1a1a] mb-4 text-center">Live Interactive Dashboard</h2>
           <p className="text-center text-[#6a6a6a] mb-8 max-w-2xl mx-auto">
-            Experience the dashboard with synthetic data to see how executives consume marketing intelligence. Fully interactive with real-time KPIs, anomaly detection, and drill-down capabilities.
+            Experience the dashboard with synthetic data to see how executives consume marketing intelligence. Fully interactive with KPIs, anomaly detection, and drill-down capabilities.
           </p>
           
-          {/* Embedded Dashboard */}
-          <div className="bg-[#f8f7f5] rounded-sm overflow-hidden border border-[#e5e5e0]">
-            <iframe 
-              src="https://dashboard.prateekkarn.in" 
-              className="w-full border-0"
-              style={{ height: '800px', minHeight: '600px' }}
-              title="Executive Marketing Command Dashboard"
-              loading="lazy"
-              allow="clipboard-write"
-            />
-          </div>
-          
-          {/* Open in new tab option */}
-          <div className="mt-6 text-center">
-            <a 
-              href="https://dashboard.prateekkarn.in" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#8b7355] text-white font-medium text-base rounded-sm hover:bg-[#6b5a45] transition-all duration-300 shadow-lg hover:shadow-xl"
-            >
-              <span>Open Dashboard in New Tab for Full Experience</span>
-              <ExternalLink className="w-5 h-5" />
-            </a>
-          </div>
-          
+          <ExecutiveDashboardDemo />
+
           <p className="text-center text-xs text-[#8b7355] mt-4">
-            Built with React, TypeScript, Recharts, and Tailwind CSS. Data refreshes every 15 minutes.
+            Interactive demo with sample data, not client figures. Change the date range or select a channel to drill down.
           </p>
         </div>
       </section>
