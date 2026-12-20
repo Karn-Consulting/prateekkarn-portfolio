@@ -215,9 +215,9 @@ export default function WeeklyVisits({ email }: { email: string }) {
                       contentStyle={{ background: "hsl(var(--popover))", border: "1px solid hsl(var(--border))", borderRadius: 6, fontSize: 13 }}
                     />
                     <Legend wrapperStyle={{ fontSize: 13 }} />
-                    <Bar dataKey="human" name="Likely human" stackId="views" fill="hsl(var(--accent))" />
-                    <Bar dataKey="automated" name="Automated" stackId="views" fill="hsl(var(--foreground) / 0.75)" />
-                    <Bar dataKey="other" name="Unclear" stackId="views" fill="hsl(var(--foreground) / 0.25)" radius={[3, 3, 0, 0]} />
+                    <Bar isAnimationActive={false} dataKey="human" name="Likely human" stackId="views" fill="hsl(var(--accent))" />
+                    <Bar isAnimationActive={false} dataKey="automated" name="Automated" stackId="views" fill="hsl(var(--foreground) / 0.75)" />
+                    <Bar isAnimationActive={false} dataKey="other" name="Unclear" stackId="views" fill="hsl(var(--foreground) / 0.25)" radius={[3, 3, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
