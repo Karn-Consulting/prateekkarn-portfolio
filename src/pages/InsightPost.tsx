@@ -178,6 +178,8 @@ const AuthorBox = ({ author }: { author: BlogPost['author'] }) => (
       <img 
         src="/prateek-formal.jpg" 
         alt={author.name}
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover object-[center_15%]"
       />
     </div>
@@ -297,7 +299,7 @@ const InsightPost = () => {
         <meta property="og:description" content={post.excerpt} />
         <meta property="og:type" content="article" />
         <meta property="og:url" content={`https://prateekkarn.tech/insights/${post.slug}`} />
-        <meta property="og:image" content={post.featuredImage ? `https://prateekkarn.tech${post.featuredImage}` : 'https://prateekkarn.tech/og-image.png'} />
+        <meta property="og:image" content={post.featuredImage ? `https://prateekkarn.tech${post.featuredImage.replace(/\.webp$/, '.png')}` : 'https://prateekkarn.tech/og-image.png'} />
         <meta property="og:image:alt" content={post.imageAlt || post.title} />
         <meta property="article:published_time" content={post.dateISO} />
         <meta property="article:author" content={post.author.name} />
@@ -305,7 +307,7 @@ const InsightPost = () => {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={`${post.title} | Karn Insights`} />
         <meta name="twitter:description" content={post.excerpt} />
-        <meta name="twitter:image" content={post.featuredImage ? `https://prateekkarn.tech${post.featuredImage}` : 'https://prateekkarn.tech/og-image.png'} />
+        <meta name="twitter:image" content={post.featuredImage ? `https://prateekkarn.tech${post.featuredImage.replace(/\.webp$/, '.png')}` : 'https://prateekkarn.tech/og-image.png'} />
       </Helmet>
       
       {/* Article Structured Data for Rich Snippets */}
@@ -370,6 +372,7 @@ const InsightPost = () => {
                     alt={post.imageAlt || `${post.title} - Visual representation of ${post.category.toLowerCase()} concepts by Prateek Karn`}
                     className="w-full h-auto object-cover"
                     loading="eager"
+                    decoding="async"
                   />
                 </div>
                 <figcaption className="mt-3 text-center text-sm text-muted-foreground italic">

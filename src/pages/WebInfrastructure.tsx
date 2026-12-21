@@ -84,7 +84,7 @@ const WebInfrastructure = () => {
               {/* Mobile Hero Image - Between title and description */}
               <div className="lg:hidden relative mb-6">
                 <img 
-                  src="/work-web-infrastructure.png" 
+                  src="/work-web-infrastructure.webp"
                   alt="Web Infrastructure" 
                   className="w-full h-auto rounded-sm shadow-lg"
                 />
@@ -128,7 +128,7 @@ const WebInfrastructure = () => {
             {/* Right: Hero Image - Desktop only */}
             <div className="relative hidden lg:block">
               <img 
-                src="/work-web-infrastructure.png" 
+                src="/work-web-infrastructure.webp"
                 alt="Web Infrastructure" 
                 className="w-full h-auto rounded-sm shadow-lg"
               />

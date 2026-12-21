@@ -19,7 +19,7 @@ const TESTIMONIALS = [
     title: "CEO",
     company: "Emilia Motors Inc.",
     initials: "TT",
-    image: "/tolga-tarak.png",
+    image: "/tolga-tarak.webp",
     linkedIn: "https://www.linkedin.com/in/tolga-tarak/",
     location: "Florida, United States"
   },
@@ -30,7 +30,7 @@ const TESTIMONIALS = [
     title: "Founder",
     company: "The People's Partner",
     initials: "MR",
-    image: "/michelle-raymond.png",
+    image: "/michelle-raymond.webp",
     linkedIn: "https://www.linkedin.com/in/thepeoplespartner/",
     location: "London, United Kingdom"
   }
@@ -66,6 +66,10 @@ const TestimonialCard = ({ testimonial }: { testimonial: Testimonial }) => {
             <img 
               src={testimonial.image} 
               alt={testimonial.author}
+              loading="lazy"
+              decoding="async"
+              width={480}
+              height={480}
               className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
             />
           ) : (

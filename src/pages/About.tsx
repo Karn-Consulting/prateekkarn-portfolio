@@ -174,7 +174,7 @@ const About = () => {
             {/* Parliament Building Image */}
             <div className="aspect-[21/9] overflow-hidden rounded-sm shadow-md mb-8">
               <img 
-                src="/parliament-building.jpg" 
+                src="/parliament-building.webp"
                 alt="Indian Parliament House - Sansad Bhavan, New Delhi"
                 className="w-full h-full object-cover"
               />
@@ -322,7 +322,7 @@ const About = () => {
                   {/* Blueprint Image - moved above text description */}
                   <div className="-mx-6 mb-4 overflow-hidden">
                     <img 
-                      src="/execution-blueprint.jpg" 
+                      src="/execution-blueprint.webp"
                       alt="Execution framework blueprint - Design, Development, Delivery"
                       className="w-full h-auto block"
                     />
@@ -366,7 +366,7 @@ const About = () => {
                   {/* Full image - no cropping, contain-style */}
                   <div className="overflow-hidden rounded-sm mb-4">
                     <img 
-                      src="/prateek-sustainability.jpg" 
+                      src="/prateek-sustainability.webp"
                       alt="Prateek Karn - Sustainability Advocate in nature"
                       className="w-full h-auto object-contain"
                     />

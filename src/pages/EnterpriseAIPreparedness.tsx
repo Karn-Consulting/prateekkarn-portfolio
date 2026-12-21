@@ -90,7 +90,7 @@ const SpeedometerGauge = ({ score, maxScore = 5 }: { score: number; maxScore?: n
     <div className="relative mx-auto" style={{ width: '280px' }}>
       {/* Gauge Background Image */}
       <img 
-        src="/gauge-bg.png" 
+        src="/gauge-bg.webp"
         alt="Score Gauge" 
         style={{ 
           width: '100%',
@@ -114,7 +114,7 @@ const SpeedometerGauge = ({ score, maxScore = 5 }: { score: number; maxScore?: n
         }}
       >
         <img 
-          src="/gauge-needle.png" 
+          src="/gauge-needle.webp"
           alt="Needle" 
           style={{ 
             width: '100%',
@@ -261,7 +261,7 @@ const EnterpriseAIPreparedness = () => {
             <div className="text-center mb-16">
               <div className="flex justify-center mb-8">
                 <img 
-                  src="/ai-preparedness-logo.png" 
+                  src="/ai-preparedness-logo.webp"
                   alt="Enterprise AI Preparedness Check" 
                   className="h-24 w-24 object-contain"
                 />

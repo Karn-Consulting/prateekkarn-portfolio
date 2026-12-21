@@ -51,6 +51,8 @@ const TrustedBySection = () => {
                 <img
                   src={client.logo}
                   alt={`${client.name} logo`}
+                  loading="lazy"
+                  decoding="async"
                   className="object-contain opacity-70 hover:opacity-100 transition-opacity duration-500 sm:hidden"
                   style={{ 
                     width: `${client.mobileWidth}px`,
@@ -61,6 +63,8 @@ const TrustedBySection = () => {
                 <img
                   src={client.logo}
                   alt={`${client.name} logo`}
+                  loading="lazy"
+                  decoding="async"
                   className="object-contain opacity-70 hover:opacity-100 transition-opacity duration-500 hidden sm:block"
                   style={{ 
                     width: `${client.width}px`,

@@ -13,3 +13,7 @@
 - [ ] Check the real owner sign-in and Refresh summary flow — waits for the owner to sign in (temporary test-user creation was declined)
 
 - [x] Rebuild the Executive Dashboard and Attribution Simulator demos inside the site (sample data), replacing the dead .in embeds
+
+- [x] Load secondary pages only when visited, keeping the homepage eager
+- [x] Serve resized WebP images and lazy-load below-the-fold media without changing the design
+- [x] Verify the production bundle, key routes, passcodes and responsive layouts after the speed work

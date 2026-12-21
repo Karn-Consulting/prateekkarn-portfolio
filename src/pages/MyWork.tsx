@@ -39,7 +39,7 @@ const CONTENT = {
       techStack: ['Python', 'Survey Logic', 'Scoring Models', 'Visualization'],
       ctaText: 'Try the Assessment',
       link: '/mywork/enterprise-ai-preparedness',
-      logoImage: '/work-ai-preparedness.png',
+      logoImage: '/work-ai-preparedness.webp',
       problem: 'Organizations often rush into AI pilots without assessing infrastructure maturity, leading to 80% failure rates.',
       system: 'A multi-dimensional scoring model evaluating data governance, talent density, and technical debt.',
       outcome: 'Prevented premature $200k investment for a mid-market firm by identifying critical data gaps first.'
@@ -53,7 +53,7 @@ const CONTENT = {
         techStack: ['React', 'TypeScript', 'Financial Modeling', 'Decision Theory'],
         problem: 'Senior leaders struggle to evaluate AI investments beyond pilot success, lacking risk-adjusted financial frameworks.',
         system: 'Decision-support tool producing executive-ready outputs including NPV, IRR, payback period, and confidence indicators.',
-        image: '/work-exec-venture-gauge.png',
+        image: '/work-exec-venture-gauge.webp',
         link: '/mywork/exec-venture-gauge'
       },
       {
@@ -76,7 +76,7 @@ const CONTENT = {
       techStack: ['Python', 'SQL', 'BigQuery', 'Looker'],
       ctaText: 'View Case Study',
       link: '/mywork/end-to-end-attribution',
-      logoImage: '/work-attribution.png',
+      logoImage: '/work-attribution.webp',
       problem: 'Fragmented ad data across Meta, Google, and LinkedIn made true ROAS calculation impossible.',
       system: 'Unified data pipeline ingesting API data into BigQuery, normalized for cross-channel comparison.',
       outcome: 'Revealed true customer acquisition cost, shifting 30% of budget to under-credited high-performing channels.'
@@ -118,7 +118,7 @@ const CONTENT = {
       problem: 'Inherited a $40K/mo account with ROAS below 1.75 break-even threshold due to poor CBO setup.',
       system: 'Re-architected campaign structure with ASC+ cost caps, clean prospecting, and multi-layer retargeting.',
       outcome: 'Achieved 2.37 ROAS within 2 weeks, with top campaigns hitting 3.59 ROAS.',
-      logoImage: '/images/meta-ads-new.jpg'
+      logoImage: '/images/meta-ads-new.webp'
     },
     grid: [
       {
@@ -129,7 +129,7 @@ const CONTENT = {
         techStack: ['Meta Ads', 'Google Ads', 'AI Automation', 'Omnichannel'],
         problem: 'Design a 360° marketing strategy capable of generating ₹30 Cr in monthly sales through optimized digital + offline mix.',
         system: 'Multi-channel architecture with AI-powered voice calls, WhatsApp nurturing, and integrated offline media.',
-        image: '/case-studies/luxury-real-estate/card-image-v2.png',
+        image: '/case-studies/luxury-real-estate/card-image-v2.webp',
         link: '/mywork/luxury-real-estate'
       }
     ]

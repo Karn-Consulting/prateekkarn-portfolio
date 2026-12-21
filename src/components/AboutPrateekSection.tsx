@@ -35,6 +35,10 @@ const AboutPrateekSection = () => {
                 <img 
                   src="/prateek-karn-about.jpg" 
                   alt="Prateek Karn - AI Business Architect"
+                  loading="lazy"
+                  decoding="async"
+                  width={1080}
+                  height={1080}
                   className={`w-full h-full object-cover object-top transition-all duration-500 group-hover:scale-105 ${
                     isColorful ? 'grayscale-0' : 'grayscale'
                   } md:grayscale-0`}

@@ -46,7 +46,7 @@ const ExecVentureGauge = () => {
                 {/* Mobile Hero Image */}
                 <div className="lg:hidden relative mb-6">
                   <img 
-                    src="/work-exec-venture-gauge.png" 
+                    src="/work-exec-venture-gauge.webp"
                     alt="Exec Venture Gauge" 
                     className="w-full h-auto rounded-sm shadow-lg"
                   />
@@ -77,7 +77,7 @@ const ExecVentureGauge = () => {
               {/* Right: Hero Image - Desktop only */}
               <div className="relative hidden lg:block">
                 <img 
-                  src="/work-exec-venture-gauge.png" 
+                  src="/work-exec-venture-gauge.webp"
                   alt="Exec Venture Gauge" 
                   className="w-full h-auto rounded-sm shadow-lg"
                 />

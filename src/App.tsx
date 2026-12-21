@@ -1,4 +1,5 @@
 // Build version: 2.7.0 - 2025-02-02T12:00:00Z - Added Chordia Credentials internal page
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,26 +9,28 @@ import VisitLogger from "@/components/VisitLogger";
 import { HelmetProvider } from "react-helmet-async";
 import { ConsultationModalProvider } from "@/contexts/ConsultationModalContext";
 import Index from "./pages/Index";
-import About from "./pages/About";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsAndConditions from "./pages/TermsAndConditions";
-import NotFound from "./pages/NotFound";
-import MyWork from "./pages/MyWork";
-import EnterpriseAIPreparedness from "./pages/EnterpriseAIPreparedness";
-import WebInfrastructure from "./pages/WebInfrastructure";
-import ExecVentureGauge from "./pages/ExecVentureGauge";
-import ExecVentureGaugeApp from "./pages/ExecVentureGaugeApp";
-import EndToEndAttribution from "./pages/EndToEndAttribution";
-import ExecutiveDashboard from "./pages/ExecutiveDashboard";
-import MetaAdsPerformance from "./pages/MetaAdsPerformance";
-import RevenueEngineering from "./pages/RevenueEngineering";
-import BofuIntentIntelligence from "./pages/BofuIntentIntelligence";
-import LuxuryRealEstate from "./pages/LuxuryRealEstate";
-import Insights from "./pages/Insights";
-import InsightPost from "./pages/InsightPost";
-import ChordiaCredentials from "./pages/ChordiaCredentials";
-import Dashboard from "./pages/Dashboard";
-import AuthCallback from "./pages/AuthCallback";
+
+// Keep the homepage eager; load every other page only when it is visited.
+const About = lazy(() => import("./pages/About"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsAndConditions = lazy(() => import("./pages/TermsAndConditions"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+const MyWork = lazy(() => import("./pages/MyWork"));
+const EnterpriseAIPreparedness = lazy(() => import("./pages/EnterpriseAIPreparedness"));
+const WebInfrastructure = lazy(() => import("./pages/WebInfrastructure"));
+const ExecVentureGauge = lazy(() => import("./pages/ExecVentureGauge"));
+const ExecVentureGaugeApp = lazy(() => import("./pages/ExecVentureGaugeApp"));
+const EndToEndAttribution = lazy(() => import("./pages/EndToEndAttribution"));
+const ExecutiveDashboard = lazy(() => import("./pages/ExecutiveDashboard"));
+const MetaAdsPerformance = lazy(() => import("./pages/MetaAdsPerformance"));
+const RevenueEngineering = lazy(() => import("./pages/RevenueEngineering"));
+const BofuIntentIntelligence = lazy(() => import("./pages/BofuIntentIntelligence"));
+const LuxuryRealEstate = lazy(() => import("./pages/LuxuryRealEstate"));
+const Insights = lazy(() => import("./pages/Insights"));
+const InsightPost = lazy(() => import("./pages/InsightPost"));
+const ChordiaCredentials = lazy(() => import("./pages/ChordiaCredentials"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const AuthCallback = lazy(() => import("./pages/AuthCallback"));
 import CookieConsent from "./components/CookieConsent";
 import ScrollToTop from "./components/ScrollToTop";
 import PasswordProtectedPage from "./components/PasswordProtectedPage";
@@ -47,8 +50,9 @@ const App = () => (
           <ConsultationModalProvider>
             <ScrollToTop />
             <VisitLogger />
-            <Routes>
-              <Route path="/" element={<Index />} />
+            <Suspense fallback={<div className="min-h-screen bg-background" role="status" aria-label="Loading page" />}>
+              <Routes>
+                <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
@@ -73,7 +77,8 @@ const App = () => (
               <Route path="/auth/callback" element={<AuthCallback />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
-            </Routes>
+              </Routes>
+            </Suspense>
             <CookieConsent />
           </ConsultationModalProvider>
         </BrowserRouter>

@@ -10,7 +10,7 @@ const SELECT_WORKS = [
     outcome: 'Prevented premature $200k investment',
     techStack: ['Python', 'Scoring Models', 'Data Analysis'],
     link: '/mywork/enterprise-ai-preparedness',
-    image: '/work-ai-preparedness.png'
+    image: '/work-ai-preparedness.webp'
   },
   {
     id: 2,
@@ -20,7 +20,7 @@ const SELECT_WORKS = [
     outcome: 'Shifted 30% budget to high-performing channels',
     techStack: ['BigQuery', 'Looker', 'Python'],
     link: '/mywork/end-to-end-attribution',
-    image: '/work-attribution.png'
+    image: '/work-attribution.webp'
   },
   {
     id: 3,
@@ -30,7 +30,7 @@ const SELECT_WORKS = [
     outcome: '2.37 ROAS achieved within first 2 weeks',
     techStack: ['Meta Ads', 'CBO', 'ASC+'],
     link: '/mywork/meta-ads-performance',
-    image: '/work-meta-ads-new.png'
+    image: '/work-meta-ads-new.webp'
   },
   {
     id: 4,
@@ -52,6 +52,8 @@ const SelectWorkCard = ({ work }: { work: typeof SELECT_WORKS[0] }) => {
         <img 
           src={work.image} 
           alt={work.title}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover"
         />
       </div>

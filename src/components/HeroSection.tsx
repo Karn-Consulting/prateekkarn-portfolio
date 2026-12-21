@@ -23,6 +23,7 @@ const HeroSection = () => {
                 <img
                   src={heroImage}
                   alt="Prateek Karn - AI Business Architect"
+                  decoding="async"
                   className="w-full h-auto rounded-lg shadow-2xl grayscale group-hover:grayscale-0 transition-all duration-700 ease-in-out"
                 />
                 <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-accent/20 to-primary/10 group-hover:from-accent/5 group-hover:to-transparent transition-all duration-700 ease-in-out pointer-events-none"></div>

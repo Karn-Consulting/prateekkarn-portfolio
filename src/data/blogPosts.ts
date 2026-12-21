@@ -46,8 +46,8 @@ export const BLOG_POSTS: BlogPost[] = [
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/agentic-ai-featured-v2.png',
-    cardImage: '/blog/agentic-ai-marketing-v2.png',
+    featuredImage: '/blog/agentic-ai-featured-v2.webp',
+    cardImage: '/blog/agentic-ai-marketing-v2.webp',
     imageAlt: 'Agentic AI system orchestrating marketing workflows with autonomous decision-making and real-time optimization',
     imageCaption: 'Agentic AI in marketing: From predictive models to autonomous systems that reason, plan, and execute',
     content: `For the past decade, marketing has been defined by optimization. Better targeting. Smarter segmentation. More precise attribution. Artificial intelligence has been the tool that made this possible.
@@ -498,8 +498,8 @@ The technology is ready. The question is: are you?
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/agentic-ai-featured.png',
-    cardImage: '/blog/agentic-ai-v2.png',
+    featuredImage: '/blog/agentic-ai-featured.webp',
+    cardImage: '/blog/agentic-ai-v2.webp',
     imageAlt: 'Futuristic AI agent operating autonomous systems with holographic displays showing planning, reasoning, and execution workflows',
     imageCaption: 'Autonomous AI agents orchestrating complex business workflows through planning, reasoning, and execution',
     content: `
@@ -557,8 +557,8 @@ From there, it's about starting small, building a proof-of-concept, and iteratin
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/attribution-featured.png',
-    cardImage: '/blog/attribution-death-v2.png',
+    featuredImage: '/blog/attribution-featured.webp',
+    cardImage: '/blog/attribution-death-v2.webp',
     imageAlt: 'Multi-touch attribution data streams converging from various marketing channels into unified measurement system',
     imageCaption: 'The evolution from last-click to multi-touch attribution: Capturing the full customer journey',
     content: `
@@ -612,8 +612,8 @@ The death of last-click attribution is not a crisis—it's an opportunity. It's 
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/data-science-featured.png',
-    cardImage: '/blog/marketing-data-science-v2.png',
+    featuredImage: '/blog/data-science-featured.webp',
+    cardImage: '/blog/marketing-data-science-v2.webp',
     imageAlt: 'Data scientist analyzing 3D marketing analytics visualizations with predictive models and customer insights',
     imageCaption: 'From descriptive dashboards to predictive models: The marketing data science evolution',
     content: `
@@ -690,8 +690,8 @@ It also requires a culture of experimentation, where data science insights are t
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/dashboards-featured.png',
-    cardImage: '/blog/executive-dashboards-v2.png',
+    featuredImage: '/blog/dashboards-featured.webp',
+    cardImage: '/blog/executive-dashboards-v2.webp',
     imageAlt: 'Executive marketing command center with real-time KPI dashboards, pipeline metrics, and revenue visualizations',
     imageCaption: 'Designing executive dashboards that drive decisions, not just display data',
     content: `
@@ -759,8 +759,8 @@ The ultimate test of a good dashboard is simple: Does it get used? If your execu
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/storytelling-featured.png',
-    cardImage: '/blog/data-storytelling-v2.png',
+    featuredImage: '/blog/storytelling-featured.webp',
+    cardImage: '/blog/data-storytelling-v2.webp',
     imageAlt: 'Data visualization transforming raw numbers into compelling narrative with charts, graphs, and executive insights',
     imageCaption: 'The art of data storytelling: Transforming metrics into executive-ready narratives',
     content: `
@@ -837,8 +837,8 @@ Data without story is just noise. Story without data is just opinion. But data a
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/growth-featured.png',
-    cardImage: '/blog/hacking-growth-v2.png',
+    featuredImage: '/blog/growth-featured.webp',
+    cardImage: '/blog/hacking-growth-v2.webp',
     imageAlt: 'Growth hacking rocket launching with data-driven experiments, A/B tests, and viral loops visualization',
     imageCaption: 'Scientific growth hacking: Systematic experimentation for breakout business success',
     content: `
@@ -895,8 +895,8 @@ The growth hacking methodology is more than just a collection of tactics; it is 
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/revenue-featured.png',
-    cardImage: '/blog/predictable-revenue-v2.png',
+    featuredImage: '/blog/revenue-featured.webp',
+    cardImage: '/blog/predictable-revenue-v2.webp',
     imageAlt: 'Revenue machine converting leads through SDR, AE, and CSM stages with predictable pipeline metrics',
     imageCaption: 'Building the predictable revenue machine: From art to science in B2B sales',
     content: `
@@ -953,8 +953,8 @@ By combining a systematic approach with a relentless mindset, you can transform 
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/martech-featured.png',
-    cardImage: '/blog/martech-stack-v2.png',
+    featuredImage: '/blog/martech-featured.webp',
+    cardImage: '/blog/martech-stack-v2.webp',
     imageAlt: 'Modern MarTech stack architecture with interconnected CRM, CDP, analytics, and automation platforms',
     imageCaption: 'Architecting the composable MarTech stack: Integration over accumulation',
     content: `
@@ -1037,8 +1037,8 @@ Building a modern MarTech stack is not about having the most tools—it's about 
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/cdp-featured.png',
-    cardImage: '/blog/cdp-implementation-v2.png',
+    featuredImage: '/blog/cdp-featured.webp',
+    cardImage: '/blog/cdp-implementation-v2.webp',
     imageAlt: 'Customer Data Platform hub unifying data streams from web, mobile, social, and email channels',
     imageCaption: 'CDP implementation: Unifying customer data from chaos to clarity',
     content: `
@@ -1121,8 +1121,8 @@ A CDP can be transformational, but only if it's implemented thoughtfully. Start 
       name: 'Prateek Karn',
       title: 'AI Business Architect'
     },
-    featuredImage: '/blog/art-possible-featured.png',
-    cardImage: '/blog/art-of-possible.png',
+    featuredImage: '/blog/art-possible-featured.webp',
+    cardImage: '/blog/art-of-possible.webp',
     imageAlt: 'Strategic framework for identifying high-value AI use cases with value vs complexity matrix',
     imageCaption: 'Finding high-value AI use cases: The art of the possible framework',
     content: `
