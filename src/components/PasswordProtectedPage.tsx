@@ -1,6 +1,8 @@
 import { useState, ReactNode } from 'react';
 import { Lock, Eye, EyeOff, Check, Sparkles } from 'lucide-react';
 
+const STORAGE_KEY = 'case-study-access';
+
 interface PasswordProtectedPageProps {
   password: string;
   children: ReactNode;
@@ -14,7 +16,14 @@ export default function PasswordProtectedPage({
   title = "Exclusive Case Study",
   description = "This detailed case study is available exclusively to those with access. Enter the password shared with you to view."
 }: PasswordProtectedPageProps) {
-  const [isUnlocked, setIsUnlocked] = useState(false);
+  // Remember the code for this browser tab so a visitor is not asked again on every page.
+  const [isUnlocked, setIsUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY) === password;
+    } catch {
+      return false;
+    }
+  });
   const [inputPassword, setInputPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
@@ -23,6 +32,11 @@ export default function PasswordProtectedPage({
     e.preventDefault();
     if (inputPassword === password) {
       setIsUnlocked(true);
+      try {
+        sessionStorage.setItem(STORAGE_KEY, password);
+      } catch {
+        // Storage blocked: the page still unlocks for this view.
+      }
       setError('');
     } else {
       setError('Incorrect password. Please try again.');

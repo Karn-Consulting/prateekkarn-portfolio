@@ -30,6 +30,10 @@ import Dashboard from "./pages/Dashboard";
 import AuthCallback from "./pages/AuthCallback";
 import CookieConsent from "./components/CookieConsent";
 import ScrollToTop from "./components/ScrollToTop";
+import PasswordProtectedPage from "./components/PasswordProtectedPage";
+
+// Access code for case studies that have no gate of their own.
+const CASE_STUDY_CODE = "CSUITE12";
 
 const queryClient = new QueryClient();
 
@@ -50,15 +54,15 @@ const App = () => (
               <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
               <Route path="/mywork" element={<MyWork />} />
               <Route path="/mywork/enterprise-ai-preparedness" element={<EnterpriseAIPreparedness />} />
-              <Route path="/mywork/web-infrastructure" element={<WebInfrastructure />} />
+              <Route path="/mywork/web-infrastructure" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><WebInfrastructure /></PasswordProtectedPage>} />
               <Route path="/mywork/exec-venture-gauge" element={<ExecVentureGauge />} />
-              <Route path="/mywork/exec-venture-gauge/app" element={<ExecVentureGaugeApp />} />
-              <Route path="/mywork/end-to-end-attribution" element={<EndToEndAttribution />} />
-              <Route path="/mywork/executive-dashboard" element={<ExecutiveDashboard />} />
-              <Route path="/mywork/meta-ads-performance" element={<MetaAdsPerformance />} />
-              <Route path="/mywork/revenue-engineering" element={<RevenueEngineering />} />
+              <Route path="/mywork/exec-venture-gauge/app" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><ExecVentureGaugeApp /></PasswordProtectedPage>} />
+              <Route path="/mywork/end-to-end-attribution" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><EndToEndAttribution /></PasswordProtectedPage>} />
+              <Route path="/mywork/executive-dashboard" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><ExecutiveDashboard /></PasswordProtectedPage>} />
+              <Route path="/mywork/meta-ads-performance" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><MetaAdsPerformance /></PasswordProtectedPage>} />
+              <Route path="/mywork/revenue-engineering" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><RevenueEngineering /></PasswordProtectedPage>} />
               <Route path="/mywork/bofu-intent-intelligence" element={<BofuIntentIntelligence />} />
-              <Route path="/mywork/luxury-real-estate" element={<LuxuryRealEstate />} />
+              <Route path="/mywork/luxury-real-estate" element={<PasswordProtectedPage password={CASE_STUDY_CODE}><LuxuryRealEstate /></PasswordProtectedPage>} />
               {/* Insights/Blog Routes */}
               <Route path="/insights" element={<Insights />} />
               <Route path="/insights/:slug" element={<InsightPost />} />
