@@ -17,3 +17,5 @@
 - [x] Load secondary pages only when visited, keeping the homepage eager
 - [x] Serve resized WebP images and lazy-load below-the-fold media without changing the design
 - [x] Verify the production bundle, key routes, passcodes and responsive layouts after the speed work
+
+- [x] Save a visit even when the visitor leaves quickly or the address lookup is slow
